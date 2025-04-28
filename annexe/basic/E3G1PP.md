@@ -6,7 +6,7 @@ Créez un projet Maven avec 2 packages nommés: question1 et question2.
 
 # Q1 (47 pts)
 
-![alt text](annexe/image.png)
+![alt text](annexe/basic/image.png)
 
 Info : Si vous devez "extends" et "implement" pour la même classe, il faut faire le extends en premier.
 
