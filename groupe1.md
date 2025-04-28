@@ -213,7 +213,7 @@ Examen 3
 # Cours 23 - 5 mai (3h)
 -   Découpage d'un problème en classes
 # Cours 24 - 7 mai (2h)
-- Exercices
+- Exercices & Commentaire
 # Cours 25 - 12 mai (3h)
 - Révision
 # Cours 26 - 15 mai (2h)
