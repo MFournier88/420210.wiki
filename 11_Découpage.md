@@ -62,21 +62,21 @@ L’objectif est de **représenter le plus fidèlement possible la réalité** d
 
 ## 🧱 Étapes de la décomposition
 
-### 1. Compréhension du problème
+### 0. Compréhension du problème
 Lire et analyser l'énoncé. Identifier les **acteurs**, les **objets manipulés**, les **règles**, et les **actions**.
 
 > *Exemple : Dans un système de gestion de bibliothèque, on gère des livres, des lecteurs, des emprunts...*
 
 ---
 
-### 2. Identification des classes
+### 1. Identification des classes
 Repérer les **noms** d'entités importantes → ce sont souvent des **noms communs** ou **concepts métiers**.
 
 > *Classes possibles : Livre, Lecteur, Bibliothèque, Emprunt*
 
 ---
 
-### 3. Définir les attributs
+### 2. Définir les attributs
 Chaque classe doit contenir des **données caractéristiques** de l’entité.
 
 > *Livre → titre, auteur, ISBN*  
@@ -84,7 +84,7 @@ Chaque classe doit contenir des **données caractéristiques** de l’entité.
 
 ---
 
-### 4. Définir les méthodes
+### 3. Définir les méthodes
 Quels sont les **comportements** ou les **actions** que chaque classe peut faire ou subir ?
 
 > *Livre → être emprunté, être retourné*  
@@ -92,7 +92,7 @@ Quels sont les **comportements** ou les **actions** que chaque classe peut faire
 
 ---
 
-### 5. Identifier les relations entre classes
+### 4. Identifier les relations entre classes
 - **Association** : une classe "utilise" une autre  
 - **Agrégation** : une classe "contient" une autre  
 - **Composition** : la "survie" d'une classe dépent d'une autre
@@ -103,7 +103,7 @@ Quels sont les **comportements** ou les **actions** que chaque classe peut faire
 
 ---
 
-### 6. Structurer et affiner
+### 5. Structurer et affiner
 Créer un **diagramme de classes** (optionnel mais recommandé) pour visualiser les relations.  
 Réfléchir à la **visibilité** des attributs (`private`, `public`), aux **constructeurs**, et à la **cohérence du modèle**.
 
@@ -124,7 +124,7 @@ Réfléchir à la **visibilité** des attributs (`private`, `public`), aux **con
 → Classes identifiées :
 - `Film`
 - `Salle`
-- `Séance`
+- `Représentation`
 - `Client`
 - `Réservation`
 
@@ -141,15 +141,12 @@ class Film {
 
 ---
 
-Parfait, tu veux compléter les **principes de bonne pratique** en programmation. Voici une version claire et "cours magistral" pour chacun :
 
 ---
 
 # Autres principes à respecter
 
 ## 🔁 DRY – *Don't Repeat Yourself*
-
-> « Ne te répète pas »
 
 Ce principe vise à **éviter la duplication de code**.  
 Chaque morceau de logique doit être **écrit une seule fois** dans le programme, puis réutilisé.
@@ -158,15 +155,13 @@ Chaque morceau de logique doit être **écrit une seule fois** dans le programme
 - Plus lisible
 - Plus facile à maintenir
 - Moins sujet aux erreurs
-
-🛠 Exemple :  
+ 
 Si tu as plusieurs fois le même bloc de code pour calculer une remise, place-le dans une méthode réutilisable.
 
 ---
 
 ## ✨ KISS – *Keep It Simple, Stupid*
 
-> « Garde ça simple, idiot »
 
 Ce principe encourage à **rester simple dans la conception** du code et à **éviter la complexité inutile**.  
 Un code simple est plus facile à :
@@ -184,8 +179,6 @@ Inutile d’utiliser une structure complexe quand une boucle simple suffit.
 
 ## 🧪 YAGNI – *You Aren’t Gonna Need It*
 
-> « Tu n’en auras pas besoin »
-
 Ce principe rappelle qu’il ne faut **pas coder des fonctionnalités "au cas où"**.  
 On ne développe que ce qui est **nécessaire maintenant**, pas ce qu’on pense être utile plus tard.
 
@@ -197,3 +190,148 @@ On ne développe que ce qui est **nécessaire maintenant**, pas ce qu’on pense
 🛠 Exemple :  
 Ne crée pas de classe "Manager" générique si ton application n’en a pas encore besoin.
 
+# Exemples
+
+## Exemple_1
+
+---
+
+### 🧾 Description du besoin (vue client, formulation claire et accessible)
+
+---
+
+J’ai des billets d’avion pour des vols qui peuvent être nationaux (à l’intérieur du pays) ou internationaux (vers un autre pays).
+
+Chaque billet contient les informations suivantes :
+
+* un **numéro d’identification**,
+* le **nom du passager**,
+* le **prix du billet**,
+* et s’il a été **envoyé électroniquement** ou **imprimé en personne**.
+
+---
+
+### 📌 Ce que je veux :
+
+#### 1. Calculer automatiquement le **prix réel d’un billet** :
+
+* Si le billet est **électronique** et que le vol est **international vers la France**, alors il faut **ajouter la TPS** (taxe fédérale) **et la TVQ** (taxe du Québec).
+* Si le billet est **électronique** et que le vol est **international vers un autre pays**, alors il faut **ajouter seulement la TPS**.
+* Si le billet est **électronique** et que le vol est **national**, il faut **ajouter seulement la TVA**.
+
+#### 2. Le gestionnaire de la compagnie veut pouvoir :
+
+* **Voir le prix réel de tous les billets**,
+* **Filtrer les billets selon les vols nationaux ou internationaux**,
+* **Connaître la somme totale des prix des billets des vols nationaux**.
+
+### 1. Identification des classes
+<!-- - Billet
+- ~~Avion~~
+- Vol
+- Nationaux
+- Internationaux -->
+
+### 2. Définir les attributs
+<!-- - Billet
+    - idBillet : int
+    - nom : String
+    - prix : float
+    - estElectronique : boolean
+- Vol
+    - idVol : int
+    - estInternational : Boolean
+    - billets : Billet[]
+
+
+
+- Nationaux
+    - tva : float 
+- Internationaux
+    - destination : String
+    - tvq : float
+    - tps : float -->
+
+
+### 3. Définir les méthodes
+
+<!-- static Main.voirPrixReelBillets(vol : Vol) : void
+Vol.voirPrixReelBillets() : void
+static Main.voirPrixReelBillets(vols : ArrayList<Vol> ) : void
+static Main.voirPrixReelBillets(vols : ArrayList<Vol>, estInternational : boolean ) : void
+
+static Main.calculPrixTotalVolsNationaux() : float
+
+Toutes les classes ont leurs setter/getter
+
+abstract Vol.calculPrixReel(billet : Billet)
+Nationaux.calculPrixReel(billet : Billet) : float
+Internationaux.calculPrixReel(billet : Billet) : float
+ -->
+
+
+
+
+### 4. Identifier les relations entre classes
+<!-- 
+composition one to many vol -> billet 
+héritage Nationaux -> Vol
+héritage Internationaux -> Vol -->
+
+
+### 5. Structurer et affiner
+
+
+
+
+## 🧠 Rappel : Une bonne classe…
+✔ A un **nom clair**  
+✔ Représente **une seule responsabilité**  
+✔ Est **cohérente et autonome**  
+✔ Ne dépend pas inutilement d’autres classes
+
+
+
+## Exemple_2
+
+### 🏥 Extrait du cahier des charges (client non technique – domaine : gestion hospitalière)
+
+---
+
+Je suis le directeur d’un hôpital et j’ai besoin d’un système pour m’aider.
+
+#### Voici les éléments de base :
+
+Pour chaque individu admis ou suivi, nous devons conserver ses informations personnelles comme son nom, sa date de naissance, son groupe sanguin, son numéro d’assurance maladie, ainsi qu’un historique de ses problèmes de santé et suivis précédents.
+
+Chaque professionnel de la santé a des informations associées comme son nom, son domaine d'expertise, le service dans lequel il travaille, et la liste des consultations ou interventions qu’il a effectuées.
+
+Chaque rencontre entre un patient et un professionnel de santé doit être enregistrée avec des détails comme la date, la durée, le lieu, la personne rencontrée, le diagnostic émis, et les traitements ou médicaments prescrits. Ces rendez-vous peuvent avoir lieu en consultation externe ou dans un service d'hospitalisation.
+
+L’hôpital est divisé en différentes unités (comme les urgences, la cardiologie, ou la pédiatrie). Chaque unité a une capacité limitée en termes de places, et l’on doit pouvoir connaître à tout moment quels lits sont disponibles.
+
+Chaque place disponible dans une unité (lit ou chambre) doit être identifiée de manière unique, et on doit connaître son état (occupée ou non), ainsi que la date à laquelle elle a été nettoyée pour la dernière fois. Si un patient y est actuellement installé, ce lien doit aussi être visible.
+
+Pour chaque personne suivie, il est important de pouvoir accéder à l’ensemble de son parcours médical : ses visites passées, ses diagnostics, ses allergies, ses traitements reçus, et les médicaments prescrits. Tout cela doit être regroupé pour offrir une vue complète et centralisée.
+
+---
+
+### 📌 Ce que je veux que le système permette de faire :
+
+
+* Planifier une consultation avec un médecin à une date donnée pour un patient.
+* Vérifier les disponibilités du médecin.
+* Enregistrer le diagnostic et les prescriptions après la consultation.
+* Assigner un lit à un patient.
+* Vérifier si un lit est libre dans un service spécifique.
+* Libérer le lit une fois le patient sorti.
+* Ajouter automatiquement toute consultation au dossier médical.
+* Consulter rapidement les allergies ou antécédents d’un patient.
+* Générer un résumé PDF à remettre au patient ou à un autre établissement.
+* Nombre de consultations par service et par médecin.
+* Taux d’occupation moyen des lits par semaine.
+* Temps moyen entre deux consultations pour un patient donné.
+* Liste des patients hospitalisés actuellement.
+ * Si un patient a été hospitalisé plus de 3 fois dans les 12 derniers mois **dans différents services**, une alerte doit être affichée dans son dossier médical pour suggérer une **évaluation complète**.
+
+---
