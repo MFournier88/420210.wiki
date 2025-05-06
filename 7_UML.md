@@ -7,9 +7,10 @@ Le **diagramme de classes** est l'un des diagrammes les plus utilisés dans UML.
 Un diagramme de classes se compose de plusieurs éléments clés :
 0. **Visibilité** : 
    - Les éléments d'une classe peuvent être rendus accessibles ou non à d'autres classes grâce aux modificateurs de visibilité :
-     - `+` public : Accessible de n'importe où.
+     - `+` public : Accessible de n'importe où. C'est la visibilité par défaut dans les interfaces.
      - `-` privé : Accessible uniquement au sein de la classe.
-     - `#` protégé : Accessible dans la classe et ses sous-classes.
+     - `#` protégé : Accessible dans le package et les sous-classes.
+     - `~` package : Accessible dans le package. C'est la visibilité par défaut dans les classes et les classe abstraite.
 
 
 1. **Classe** : 
@@ -25,10 +26,10 @@ Un diagramme de classes se compose de plusieurs éléments clés :
    </p>
 
 2. **Attributs** : 
-   - Les attributs sont précédés par un modificateur d'accès (`+` pour public, `-` pour privé, `#` pour protégé). Un attribut a aussi un type qui est spécifié à la fin après les ":".
+   - Les attributs sont précédés par un modificateur d'accès (`+` pour public, `-` pour privé, `#` pour protégé et `~` pour package). Un attribut a aussi un type qui est spécifié à la fin après les ":".
    
 3. **Méthodes** : 
-   - Les méthodes ont des modificateurs d'accès pour indiquer leur visibilité : `+` pour public, `-` pour privé et `#` pour protégé. On indique les paramètres entre parenthèses et à la fin le type de retour.
+   - Les méthodes ont des modificateurs d'accès pour indiquer leur visibilité : `+` pour public, `-` pour privé,  `#` pour protégé et `~` pour package. On indique les paramètres entre parenthèses et à la fin le type de retour.
    
 4. **Relations entre les classes** :
    - Il existe plusieurs types de relations entre les classes dans un diagramme de classes :

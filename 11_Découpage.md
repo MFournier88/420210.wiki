@@ -221,9 +221,9 @@ Chaque billet contient les informations suivantes :
 
 #### 2. Le gestionnaire de la compagnie veut pouvoir :
 
-* **Voir le prix réel de tous les billets**,
-* **Filtrer les billets selon les vols nationaux ou internationaux**,
-* **Connaître la somme totale des prix des billets des vols nationaux**.
+* **Voir la somme des prix réel de tous les billets**,
+* **Filtrer et afficher les billets selon les vols nationaux ou internationaux**,
+
 
 ### 1. Identification des classes
 <!-- - Billet
@@ -241,7 +241,8 @@ Chaque billet contient les informations suivantes :
 - Vol
     - idVol : int
     - estInternational : Boolean
-    - billets : Billet[]
+    - billets : ArrayList`<Billet>`
+
 
 
 
@@ -250,15 +251,15 @@ Chaque billet contient les informations suivantes :
 - Internationaux
     - destination : String
     - tvq : float
-    - tps : float -->
-
+    - tps : float
+ -->
 
 ### 3. Définir les méthodes
-
-<!-- static Main.voirPrixReelBillets(vol : Vol) : void
-Vol.voirPrixReelBillets() : void
-static Main.voirPrixReelBillets(vols : ArrayList<Vol> ) : void
-static Main.voirPrixReelBillets(vols : ArrayList<Vol>, estInternational : boolean ) : void
+<!-- 
+static Main.calculPrixReelBillets(vol : Vol) : float
+Vol.calculPrixReelBillets() : void
+static Main.calculPrixReelBillets(vols : ArrayList<Vol> ) : void
+static Main.afficherPrixReelBillets(vols : ArrayList<Vol>, estInternational : boolean ) : void
 
 static Main.calculPrixTotalVolsNationaux() : float
 
@@ -273,16 +274,16 @@ Internationaux.calculPrixReel(billet : Billet) : float
 
 
 ### 4. Identifier les relations entre classes
-<!-- 
-composition one to many vol -> billet 
+
+<!-- composition one to many vol -> billet 
 héritage Nationaux -> Vol
 héritage Internationaux -> Vol -->
 
 
 ### 5. Structurer et affiner
+<!-- ![alt text](image-1.png)
 
-
-
+ -->
 
 ## 🧠 Rappel : Une bonne classe…
 ✔ A un **nom clair**  
@@ -290,9 +291,108 @@ héritage Internationaux -> Vol -->
 ✔ Est **cohérente et autonome**  
 ✔ Ne dépend pas inutilement d’autres classes
 
+### Exemple de sortie
+
+Donnée :
+
+Billet 101 avec un prix de base de 200$
+Billet 102 avec un prix de base de 150$
+Billet 201 avec un prix de base de 300$
+Billet 301 avec un prix de base de 500$
+
+
+```
+💰 Prix total des billets : 1265.5
+
+✈️ Billets internationaux :
+Vol : 2
+                      201         348.00$
+Vol : 3
+                      301         550.00$
+
+🏠 Billets nationaux :
+Vol : 1
+                      101         210.00$
+                      102         157.50$
+```
 
 
 ## Exemple_2
+
+Vous devez développer un système complet permettant de gérer différents types de contacts. 
+
+Un contact, quel qu’il soit, doit au minimum comporter un nom et une adresse électronique. Ces informations doivent être accessibles dès la création et pouvoir être affichées à tout moment.
+
+Les individus possèdent, en plus des données communes, un âge et un numéro de téléphone. De leur côté, les entreprises ont un secteur d’activité ainsi qu’une adresse postale. L’affichage d’un contact doit toujours restituer l’ensemble des informations pertinentes à son type.
+
+Le système doit permettre de centraliser la gestion de tous les contacts via un outil dédié. Cet outil doit :
+
+Démarrer avec aucun contact enregistré.
+
+Permettre l’ajout de nouveaux contacts, qu’ils soient des individus ou des entreprises.
+
+Afficher, à la demande, tous les contacts enregistrés dans leur intégralité.
+
+Permettre la recherche d’un contact à partir de son nom exact, et en restituer les informations si trouvé.
+
+Offrir la possibilité de retirer un contact en se basant sur son nom, et indiquer clairement si l’opération a abouti.
+
+La structure de votre programme doit être modulaire, claire et cohérente avec une approche orientée objet. Assurez-vous d’exploiter les mécanismes de généralisation, de spécialisation, de redéfinition comportementale, et de polymorphisme lorsqu’ils sont pertinents.
+
+Dans votre code principal, réalisez les opérations suivantes :
+
+Ajoutez plusieurs contacts, représentant différents cas.
+
+Affichez tous les contacts pour vérifier la bonne intégration.
+
+Lancez une recherche ciblée par nom et affichez le résultat.
+
+Supprimez un contact et affichez un message de confirmation ou d’échec.
+<!-- 
+
+### 1. Identification des classes
+contact
+
+### 2. Définir les attributs
+contact : 
+- nom
+- adresse électronique
+
+Individu : 
+- age
+- numTelephone
+
+Entreprise : 
+- secteurActivite
+- adressePostale
+
+GestionContact
+- contacts
+### 3. Définir les méthodes
+abstract Contact.afficheInfo()
+Individu.afficheInfo
+Entreprise.afficheInfo
+
+GestionContact.afficheContacts()
+GestionContact.trouveContactParNom(nom:String) : contact
+GestionContact.retirerContactParNom(nom:String) : boolean
+
+
+
+### 4. Identifier les relations entre classes
+contact -> Individu (heritage)
+contact -> Entreprise (heritage)
+
+
+
+### 5. Structurer et affiner
+
+
+### exemple de sortie
+
+
+## Exemple_3
+
 
 ### 🏥 Extrait du cahier des charges (client non technique – domaine : gestion hospitalière)
 
@@ -334,4 +434,4 @@ Pour chaque personne suivie, il est important de pouvoir accéder à l’ensembl
 * Liste des patients hospitalisés actuellement.
  * Si un patient a été hospitalisé plus de 3 fois dans les 12 derniers mois **dans différents services**, une alerte doit être affichée dans son dossier médical pour suggérer une **évaluation complète**.
 
----
+--- -->
