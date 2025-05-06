@@ -295,11 +295,19 @@ héritage Internationaux -> Vol -->
 
 Donnée :
 
-Billet 101 avec un prix de base de 200$
+Billet 101 avec un prix de base de 200$ 
+
 Billet 102 avec un prix de base de 150$
+
 Billet 201 avec un prix de base de 300$
+
 Billet 301 avec un prix de base de 500$
 
+Vol1 est à destination du Canada
+
+Vol2 est à destination de la France
+
+Vol3 est à destination du Mexique
 
 ```
 💰 Prix total des billets : 1265.5
