@@ -354,6 +354,65 @@ Affichez tous les contacts pour vérifier la bonne intégration.
 Lancez une recherche ciblée par nom et affichez le résultat.
 
 Supprimez un contact et affichez un message de confirmation ou d’échec.
+
+
+### Exemple sortie
+
+```
+----------------------------------------------------------------------
+
+1. Ajouter un contact
+2. Afficher tous les contact
+3. Afficher les infos d'un contact
+4. Retirer un contact
+q. Quitter le programme
+
+Votre choix :2
+
+----------------------------------------------------------------------
+1. Ajouter un contact
+2. Afficher tous les contact
+3. Afficher les infos d'un contact
+4. Retirer un contact
+q. Quitter le programme
+
+Votre choix :1
+
+Voulez-vous ajouter une entreprise(e) ou un individu(i)?e
+
+Entrez le nom : FrisbeeInc
+Entrez le courriel : discgolf@wouhou
+Entrez le secteur d'activité : Sport
+Entrez l'adressePostale : 213
+
+-----------------------------------------------------------------------
+
+1. Ajouter un contact
+2. Afficher tous les contact
+3. Afficher les infos d'un contact
+4. Retirer un contact
+q. Quitter le programme
+
+Votre choix :2
+
+Nom : FrisbeeInc
+Secteur d'activié : Sport
+Adresse postale : 213
+Courriel : discgolf@wouhou
+
+----------------------------------------------------------------------
+
+1. Ajouter un contact
+2. Afficher tous les contact
+3. Afficher les infos d'un contact
+4. Retirer un contact
+q. Quitter le programme
+
+Votre choix :q
+
+
+Fin du programme
+```
 <!-- 
 
 ### 1. Identification des classes
