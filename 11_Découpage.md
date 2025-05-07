@@ -226,14 +226,19 @@ Chaque billet contient les informations suivantes :
 
 
 ### 1. Identification des classes
-<!-- - Billet
+- Billet
 - ~~Avion~~
 - Vol
-- Nationaux
-- Internationaux -->
+- ~~Nationaux~~
+- ~~Internationaux~~
+- TypeVol
+- ~~Taxe~~
+- ~~Gestionnaire~~
+- OutilsGestion
+
 
 ### 2. Définir les attributs
-<!-- - Billet
+- Billet
     - idBillet : int
     - nom : String
     - prix : float
@@ -243,47 +248,40 @@ Chaque billet contient les informations suivantes :
     - estInternational : Boolean
     - billets : ArrayList`<Billet>`
 
-
-
-
-- Nationaux
-    - tva : float 
-- Internationaux
-    - destination : String
-    - tvq : float
-    - tps : float
- -->
+- OutilsGestion
+    - TPS : float
+    - TVQ : float
+    - TVA : float
+- TypeVol
+    - INTERNATIONAL
+    - NATIONAL
 
 ### 3. Définir les méthodes
-<!-- 
-static Main.calculPrixReelBillets(vol : Vol) : float
-Vol.calculPrixReelBillets() : void
-static Main.calculPrixReelBillets(vols : ArrayList<Vol> ) : void
-static Main.afficherPrixReelBillets(vols : ArrayList<Vol>, estInternational : boolean ) : void
 
-static Main.calculPrixTotalVolsNationaux() : float
+Billet.setter/getter&constructeur
 
-Toutes les classes ont leurs setter/getter
+Vol.setter/getter&constructeur
 
-abstract Vol.calculPrixReel(billet : Billet)
-Nationaux.calculPrixReel(billet : Billet) : float
-Internationaux.calculPrixReel(billet : Billet) : float
- -->
+OutilsGestion.calculPrixReelBillet(billet:Billet, vol:Vol)
 
+OutilsGEstion.afficherInfoVolFiltre(vols:Vol[], typeVol:TypeVol)
 
 
 
 ### 4. Identifier les relations entre classes
 
-<!-- composition one to many vol -> billet 
-héritage Nationaux -> Vol
-héritage Internationaux -> Vol -->
+Agrégation
+- vol -> Typevol
 
+Composition
+- Vol -> Billet
+
+Association
+- OutilsGestion -> Vol
+- OutilsGestion -> Billet
 
 ### 5. Structurer et affiner
-<!-- ![alt text](image-1.png)
-
- -->
+![alt text](image-2.png)
 
 ## 🧠 Rappel : Une bonne classe…
 ✔ A un **nom clair**  
@@ -295,13 +293,13 @@ héritage Internationaux -> Vol -->
 
 Donnée :
 
-Billet 101 avec un prix de base de 200$ 
+Billet 101 avec un prix de base de 200$ (Papier)
 
-Billet 102 avec un prix de base de 150$
+Billet 102 avec un prix de base de 150$ (électronique)
 
-Billet 201 avec un prix de base de 300$
+Billet 201 avec un prix de base de 300$ (électronique)
 
-Billet 301 avec un prix de base de 500$
+Billet 301 avec un prix de base de 500$ (électronique)
 
 Vol1 est à destination du Canada
 
@@ -310,17 +308,17 @@ Vol2 est à destination de la France
 Vol3 est à destination du Mexique
 
 ```
-💰 Prix total des billets : 1265.5
+💰 Prix total des billets : 1235.50$
 
 ✈️ Billets internationaux :
 Vol : 2
                       201         348.00$
 Vol : 3
-                      301         550.00$
+                      301         530.00$
 
 🏠 Billets nationaux :
 Vol : 1
-                      101         210.00$
+                      101         200.00$
                       102         157.50$
 ```
 
@@ -337,7 +335,7 @@ Le système doit permettre de centraliser la gestion de tous les contacts via un
 
 Démarrer avec aucun contact enregistré.
 
-Permettre l’ajout de nouveaux contacts, qu’ils soient des individus ou des entreprises.
+Permettre l’ajout de nouveaux contacts, qu’ils soient des individus ou des entreprises. Il doit vérifier que le nom du contact est unique avant l'ajout et s'il ne l'est pas, il doit refuser l'ajout.
 
 Afficher, à la demande, tous les contacts enregistrés dans leur intégralité.
 
