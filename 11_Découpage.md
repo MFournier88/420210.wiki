@@ -281,7 +281,7 @@ Association
 - OutilsGestion -> Billet
 
 ### 5. Structurer et affiner
-![alt text](image-2.png)
+![alt text](annexe/decoupageEo1.png)
 
 ## 🧠 Rappel : Une bonne classe…
 ✔ A un **nom clair**  
