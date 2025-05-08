@@ -1,6 +1,6 @@
 ## Q1 50%
 
-![alt text](annexe/formatifV1.png)
+![alt text](annexe/formatifIMGV1.png)
 Fiez-vous à la représentation graphique, au psvm et à la sortie attendue pour résoudre ce problème.
 
 ### Indication supplémentaire:
