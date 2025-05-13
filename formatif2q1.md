@@ -1,6 +1,6 @@
 
 ## 🧾 Énoncé : Système de gestion des commandes en cuisine
-![img](./image-2.png)
+
 ### 🎯 **Objectif**
 
 Vous devez modéliser et implémenter un système de gestion de commandes pour une cuisine professionnelle. Ce système doit permettre de suivre les plats à préparer, les dépendances entre commandes (ex: on ne peut assembler un burger que si le steak est cuit), les priorités, ainsi que les limites de temps pour certains plats sensibles (ex: soupe chaude, frites croustillantes).
@@ -31,7 +31,7 @@ CommandeAvecLimite.toString : fiez-vous à la sortie attendue
 
 ## Représentation graphique
 
-![alt text](image.png)
+![img](./image-2.png)
 
 ### Utilisation typique
 
