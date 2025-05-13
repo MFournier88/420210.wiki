@@ -44,6 +44,11 @@
 
 - [Formatif 1 Final](/mfournier88/420210/wiki/formatif1)
 
+- [Formatif 2 Final Q1](/mfournier88/420210/wiki/formatif2q1)
+
+- [Formatif 2 Final Q2](/mfournier88/420210/wiki/formatif2q2)
+
+
 </details>
 
 
