@@ -3,7 +3,6 @@
 
 Vous devez modéliser l'organigramme d'une entreprise à l’aide d’un système orienté objet.
 
-(minimum 2 objets)
 
 ---
 
