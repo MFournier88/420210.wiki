@@ -1,41 +1,39 @@
-## Q1 50%
+# Q1 50%
 
-![alt text](image-1.png)
-Fiez-vous à la représentation graphique, au psvm et à la sortie attendue pour résoudre ce problème.
+![alt text](image-4.png)
 
-### Indication supplémentaire:
+Fiez-vous à la représentation graphique, au indications, au code fourni et à la sortie attendue pour résoudre ce problème.
 
-Compte.deposer :
+### Indications:
 
-- N'ajoute le montant que s'il est positif, sinon affiche "Montant invalide".
+Compte :
+---
 
-- ajoute le montant à l'encaisse
+### Attributs:
 
-- augmente le compteur de transaction
+- **idCompte** : Un identifiant unique à chaque compte. 
+- **encaisse** : La valeur du compte en argent. Sa valeur initiale est de 0.
+- **transactions** : la liste des transactions effectuées sur le compte. Sa valeur initiale est une liste vide.
+- **compteurTransaction** : Ce compteur servira pour assigner des IDs unique à chaque transaction. Sa valeur initiale est de 0.
+- **nbTransactionGratuite** : 5 pour un compte normal et 2 pour un compte épargne. Après ce nombre de transaction, des frais de COUT_TRANSACTION sont appliqués.
+- **COUT_TRANSACTION** : 5$
 
-- Enregistre la transaction
+### Méthodes
 
-- Si le compteur de transaction est supérieur à la limite, facture la transaction du montant prévu dans le compte. Cette facturation est simplement une nouvelle transaction.
+- **Compte** : Le constructeur.
+- deposer : Prend un montant et une date en paramètre. Vérifie que le montant est plus grand que 0, sinon affiche : "Montant invalide". Si le montant est valide, l'ajoute à l'encaisse. Ajoute cette transaction dans le registre des transactions(l'attribut transactions). Vous devez aussi vérifier s'il faut ajouter des frais.
+- **retirer** : Prend un montant et une date en paramètre. Vérifie que le montant est plus grand que 0, sinon affiche : "Montant invalide". Si le montant est valide, vérifie qu'il est plus petit que l'encaisse. S'il ne l'est pas, affiche "Fonds insuffisant", sinon le retire de l'encaisse. Ajoute cette transaction dans le registre des transactions(l'attribut transactions). Vous devez aussi vérifier s'il faut ajouter des frais.
+- **afficheHistoriqueDesTravaux** : affiche toutes les transactions du registre des transactions en utilisant leur toString.
+- **modifGestion** : Effectue une transaction sans engendrer de frais.
+- **termineeAnnee** : Ramène le compteur de transaction à 0. Efface réinitialise le registre des transactions.
 
-Compte.retirer :
+CompteEpargne :
+---
+- **tauxInteret** : le taux d'intérêts annuel payable le 31 décembre de chaque année.
+- **CompteEpargne** : Doit redéfinir nbtransaction à 2 en plus d'assigner leur valeurs à idComte et taux d'intérêt.
+- **terminerAnnee** : calcul l'intérêt sur toutes les transactions et effectue le dépot nécessaire dans le compte. Attention, ce dépôt ne doit pas engendrer de frais. Affiche un message de confirmation(voir sortie attendue). Ramène le compteur de transaction à 0. Efface réinitialise le registre des transactions.
+- **calculInteretTransaction** : Fonction donnée par l'enseignant qui permet de calculer l'intérêt d'une transaction.
 
-- Ne retire le montant que s'il reste assez d'argent en encaisse, sinon affiche "Fonds insuffisants".
-
-- retire le montant à l'encaisse
-
-- augmente le compteur de transaction
-
-- Enregistre la transaction
-
-- Si le compteur de transaction est supérieur à la limite, facture la transaction du montant prévu dans le compte. Cette facturation est simplement une nouvelle transaction.
-
-
-
-CompteEpargne.terminerAnnee : calcul l'intérêt accumuler dans toute l'annee et effectue un dépot à la fin de l'année
-
-CompteEpargne.calculInteretTransaction : 
-
-Je pourrais vous demander qqch de similaire à l'examen, mais pour ajd je vous la donne.
 ```java
 public float calculInteretTransaction(Transaction transaction){
     LocalDateTime finAnnee = LocalDateTime.of(LocalDate.of(transaction.getDateTransaction().getYear(),12,31),LocalTime.of(23, 59));
@@ -46,6 +44,16 @@ public float calculInteretTransaction(Transaction transaction){
     return (float) (transaction.getMontant() * this.tauxInteret * nbJour / nbJourTotal);
 }
 ```
+
+Transaction :
+---
+- idTransaction : identifiant unique de chaque transaction.
+- dateTransaction : la date à laquelle la transaction a été exécutee.
+- montant : montant de la transaction
+- soldeCourant : la valeur de l'encaisse suite à la transaction.
+- typeTransaction : le type de la transaction.
+
+
 
 
 
@@ -101,36 +109,36 @@ public static void main(String[] args) {
 Fonds insuffisants !
 
 --- Historique Compte Épargne ---
-2025-01-15T10:00 -       Dépot     1000.00$ -> Solde :    1000.00$
-2025-02-10T09:00 -       Dépot      500.00$ -> Solde :    1500.00$
-2025-03-05T16:30 -       Dépot      300.00$ -> Solde :    1800.00$
-2025-03-05T16:30 -     Retrait       -5.00$ -> Solde :    1795.00$
-2025-04-01T11:00 -     Retrait     -200.00$ -> Solde :    1595.00$
-2025-04-01T11:00 -     Retrait       -5.00$ -> Solde :    1590.00$
-2025-05-20T15:00 -     Retrait     -100.00$ -> Solde :    1490.00$
-2025-05-20T15:00 -     Retrait       -5.00$ -> Solde :    1485.00$
-2025-06-15T17:45 -     Retrait      -50.00$ -> Solde :    1435.00$
-2025-06-15T17:45 -     Retrait       -5.00$ -> Solde :    1430.00$
-2025-12-01T10:00 -       Dépot     5000.00$ -> Solde :    6430.00$
-2025-12-01T10:00 -     Retrait       -5.00$ -> Solde :    6425.00$
+2025-01-15T10:00 -        DEPOT    1000.00$ -> Solde :    1000.00$
+2025-02-10T09:00 -        DEPOT     500.00$ -> Solde :    1500.00$
+2025-03-05T16:30 -        DEPOT     300.00$ -> Solde :    1800.00$
+2025-03-05T16:30 -        FRAIS      -5.00$ -> Solde :    1795.00$
+2025-04-01T11:00 -      RETRAIT    -200.00$ -> Solde :    1595.00$
+2025-04-01T11:00 -        FRAIS      -5.00$ -> Solde :    1590.00$
+2025-05-20T15:00 -      RETRAIT    -100.00$ -> Solde :    1490.00$
+2025-05-20T15:00 -        FRAIS      -5.00$ -> Solde :    1485.00$
+2025-06-15T17:45 -      RETRAIT     -50.00$ -> Solde :    1435.00$
+2025-06-15T17:45 -        FRAIS      -5.00$ -> Solde :    1430.00$
+2025-12-01T10:00 -        DEPOT    5000.00$ -> Solde :    6430.00$
+2025-12-01T10:00 -        FRAIS      -5.00$ -> Solde :    6425.00$
 
 --- Fin d'année - Compte Épargne ---
 Intérêts de 54.24$ ajoutés.
 
-Solde final Compte Épargne : 6474.24$
+Solde final Compte Épargne : 6479.24$
 
 === TEST COMPTE NORMAL ===
 
 --- Historique Compte Normal ---
-2025-01-05T09:00 -       Dépot      800.00$ -> Solde :     800.00$
-2025-01-20T11:00 -       Dépot      400.00$ -> Solde :    1200.00$
-2025-02-15T14:00 -     Retrait     -100.00$ -> Solde :    1100.00$
-2025-03-10T16:30 -     Retrait     -200.00$ -> Solde :     900.00$
-2025-04-25T10:00 -     Retrait     -150.00$ -> Solde :     750.00$
-2025-06-01T13:00 -     Retrait     -100.00$ -> Solde :     650.00$
-2025-06-01T13:00 -     Retrait       -5.00$ -> Solde :     645.00$
-2025-12-10T10:00 -       Dépot     5000.00$ -> Solde :    5645.00$
-2025-12-10T10:00 -     Retrait       -5.00$ -> Solde :    5640.00$
+2025-01-05T09:00 -        DEPOT     800.00$ -> Solde :     800.00$
+2025-01-20T11:00 -        DEPOT     400.00$ -> Solde :    1200.00$
+2025-02-15T14:00 -      RETRAIT    -100.00$ -> Solde :    1100.00$
+2025-03-10T16:30 -      RETRAIT    -200.00$ -> Solde :     900.00$
+2025-04-25T10:00 -      RETRAIT    -150.00$ -> Solde :     750.00$
+2025-06-01T13:00 -      RETRAIT    -100.00$ -> Solde :     650.00$
+2025-06-01T13:00 -        FRAIS      -5.00$ -> Solde :     645.00$
+2025-12-10T10:00 -        DEPOT    5000.00$ -> Solde :    5645.00$
+2025-12-10T10:00 -        FRAIS      -5.00$ -> Solde :    5640.00$
 
 --- Fin d'année - Compte Normal ---
 Aucune opération spécifique pour Compte.
@@ -174,6 +182,9 @@ Supprimez les contact comme dans la sortie attendue.
 ### Sortie attendue
 
 ```
+--------------------- Liste de contacts ---------------------
+
+
 
 Nom : Maxime
 Age : 99
@@ -209,7 +220,11 @@ Adresse postale : 123 boul. Saint-Laurent, Québec
 Courriel : info@bellevie.ca
 
 
---------------------------------------------
+
+--------------
+
+
+--------- Recherche du contact nommé Jean ---------
 
 
 Nom : Jean
@@ -218,7 +233,7 @@ Courriel : jean.martin@email.ca
 Tel. : 438-765-4321
 
 
---------------------------------------------
+--------------
 
 
 Retrait de Boulangerie BelleVie effectué avec succès
@@ -232,7 +247,9 @@ Retrait de TechNova effectué avec succès
 
 Échec du retrait de Harry Potter
 
---------------------------------------------
+--------------------- Liste de contacts ---------------------
+
+
 
 Nom : Maxime
 Age : 99
@@ -245,4 +262,9 @@ Nom : Jean
 Age : 34
 Courriel : jean.martin@email.ca
 Tel. : 438-765-4321
+
+
+
+--------------
+
 ```
