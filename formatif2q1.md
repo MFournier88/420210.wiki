@@ -45,6 +45,19 @@ public static void main(String[] args) {
 
     System.out.println(cuisine);
 
+
+    System.out.println("################################################################");
+
+    try {
+        Thread.sleep(10000);
+        
+    } catch (Exception e) {
+        // TODO: handle exception
+    }
+    cuisine.marquerCommeFait(5);
+    cuisine.marquerCommeFait(3);
+    System.out.println(cuisine);
+
 }
 ```
 
