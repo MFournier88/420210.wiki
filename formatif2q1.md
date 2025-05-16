@@ -9,7 +9,7 @@ Vous devez modéliser et implémenter un système de gestion de commandes pour u
 
 ## Représentation graphique
 
-![alt text](image-6.png)
+![alt text](image-7.png)
 
 ### Utilisation typique
 
