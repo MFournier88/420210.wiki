@@ -40,8 +40,8 @@ public static void main(String[] args) {
     System.out.println("################################################################");
 
 
-    cuisine.marquerCommeFait(0);
-    cuisine.marquerCommeFait(4);
+    cuisine.marquerServie(0);
+    cuisine.marquerServie(4);
 
     System.out.println(cuisine);
 
@@ -54,8 +54,8 @@ public static void main(String[] args) {
     } catch (Exception e) {
         // TODO: handle exception
     }
-    cuisine.marquerCommeFait(5);
-    cuisine.marquerCommeFait(3);
+    cuisine.marquerServie(5);
+    cuisine.marquerServie(3);
     System.out.println(cuisine);
 
 }
@@ -110,7 +110,7 @@ Cuisine :
 
 - **mettreAJourEtatPriorite** : pour toutes les commandes, mets à jour l'état.
 
-- **marquerCommeFait** : reçoit l'id de la commande en paramètre. Essaie de mettre l'état de la commande avec cet id comme servie.
+- **marquerServie** : reçoit l'id de la commande en paramètre. Essaie de mettre l'état de la commande avec cet id comme servie.
 
 - **comparer** : Utilisé pour trier. Doit permettre de trier selon ces critères en ordre du plus important au moins important :
     - État : Expiree < En_cours < Servie
