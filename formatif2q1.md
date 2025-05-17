@@ -9,7 +9,7 @@ Vous devez modéliser et implémenter un système de gestion de commandes pour u
 
 ## Représentation graphique
 
-![alt text](image-7.png)
+![alt text](image-8.png)
 
 ### Utilisation typique
 
@@ -77,7 +77,7 @@ Commande:
 
 - **Commande** : Constructeur qui assigne une valeur à tous les attributs
 - **mettreAjourEtatPriorite** : Ne fait rien
-- **marquerServie** : Vérifie si le prérequis est servie, s'il ne l'est pas, un message d'erreur comme celui dans la sortie attendue, mais avec les bonnes données : "Impossible de servir #4 : dépendance non terminée → Cuire le steak". Si le prérequis est réalisé, modifie l'état à servie.
+- **marquerServie** : Vérifie si le prérequis est servie, s'il ne l'est pas, affiche un message d'erreur comme celui dans la sortie attendue, mais avec les bonnes données : "Impossible de servir #4 : dépendance non terminée → Cuire le steak". Si le prérequis est réalisé, modifie l'état à servie.
 - **toString** : Se fier à la sortie attendue
 
 
@@ -124,75 +124,75 @@ Cuisine :
 Remarque : Vous n'aurez pas les mêmes heures, car le code utilise l'heure actuelle.
 
 ```
------------------------------  EXPIREE  -----------------------------
-#7     Livrer la commande #123                             Priorité: 1
+-----------------------------  EXPIREE -----------------------------
+#7     Livrer la commande #123                            Priorité: 1
                 Client pressé.
-                À servir avant: 2025-05-15T08:37:56.447893409
------------------------------  EN_COURS  -----------------------------
-#5     Servir la soupe                                     Priorité: 0
+                À servir avant:2025-05-16T15:50:04.696677811
+-----------------------------  EN_COURS -----------------------------
+#5     Servir la soupe                                    Priorité: 1
                 Doit être servie chaude.
-                À servir avant: 2025-05-15T08:38:11.444876663
-#6     Servir les frites                                   Priorité: 0
+                À servir avant:2025-05-16T15:50:19.694246843
+#6     Servir les frites                                  Priorité: 1
                 Chaudes et croustillantes.
-                À servir avant: 2025-05-15T08:38:06.447880473
-#3     Toaster le pain                                     Priorité: 1
+                À servir avant:2025-05-16T15:50:14.696659147
+#3     Toaster le pain                                    Priorité: 1
                 Toaster le pain pour le burger.
-#2     Préparer la sauce                                   Priorité: 2
+#2     Préparer la sauce                                  Priorité: 2
                 Mélanger les ingrédients.
-#0     Préparer la salade                                  Priorité: 3
+#0     Préparer la salade                                 Priorité: 3
                 Laver et couper les légumes.
-#1     Cuire le steak                                      Priorité: 4
+#1     Cuire le steak                                     Priorité: 4
                 Cuisson du steak à point.
-#4     Assembler le burger                                 Priorité: 5
+#4     Assembler le burger                                Priorité: 5
                 Assembler tous les éléments.
 
 ################################################################
 Impossible de servir #4 : dépendance non terminée → Cuire le steak
------------------------------  EXPIREE  -----------------------------
-#7     Livrer la commande #123                             Priorité: 1
+-----------------------------  EXPIREE -----------------------------
+#7     Livrer la commande #123                            Priorité: 1
                 Client pressé.
-                À servir avant: 2025-05-15T08:37:56.447893409
------------------------------  EN_COURS  -----------------------------
-#5     Servir la soupe                                     Priorité: 0
+                À servir avant:2025-05-16T15:50:04.696677811
+-----------------------------  EN_COURS -----------------------------
+#5     Servir la soupe                                    Priorité: 1
                 Doit être servie chaude.
-                À servir avant: 2025-05-15T08:38:11.444876663
-#6     Servir les frites                                   Priorité: 0
+                À servir avant:2025-05-16T15:50:19.694246843
+#6     Servir les frites                                  Priorité: 1
                 Chaudes et croustillantes.
-                À servir avant: 2025-05-15T08:38:06.447880473
-#3     Toaster le pain                                     Priorité: 1
+                À servir avant:2025-05-16T15:50:14.696659147
+#3     Toaster le pain                                    Priorité: 1
                 Toaster le pain pour le burger.
-#2     Préparer la sauce                                   Priorité: 2
+#2     Préparer la sauce                                  Priorité: 2
                 Mélanger les ingrédients.
-#1     Cuire le steak                                      Priorité: 4
+#1     Cuire le steak                                     Priorité: 4
                 Cuisson du steak à point.
-#4     Assembler le burger                                 Priorité: 5
+#4     Assembler le burger                                Priorité: 5
                 Assembler tous les éléments.
------------------------------  SERVIE  -----------------------------
-#0     Préparer la salade                                  Priorité: 3
+-----------------------------  SERVIE -----------------------------
+#0     Préparer la salade                                 Priorité: 3
                 Laver et couper les légumes.
 
 ################################################################
 Impossible, car la commande #5 est expirée
------------------------------  EXPIREE  -----------------------------
-#5     Servir la soupe                                     Priorité: 0
-                Doit être servie chaude.
-                À servir avant: 2025-05-15T08:38:11.444876663
-#7     Livrer la commande #123                             Priorité: 1
+-----------------------------  EXPIREE -----------------------------
+#7     Livrer la commande #123                            Priorité: 1
                 Client pressé.
-                À servir avant: 2025-05-15T08:37:56.447893409
------------------------------  EN_COURS  -----------------------------
-#6     Servir les frites                                   Priorité: 0
+                À servir avant:2025-05-16T15:50:04.696677811
+#5     Servir la soupe                                    Priorité: 1
+                Doit être servie chaude.
+                À servir avant:2025-05-16T15:50:19.694246843
+-----------------------------  EN_COURS -----------------------------
+#6     Servir les frites                                  Priorité: 1
                 Chaudes et croustillantes.
-                À servir avant: 2025-05-15T08:38:06.447880473
-#2     Préparer la sauce                                   Priorité: 2
+                À servir avant:2025-05-16T15:50:14.696659147
+#2     Préparer la sauce                                  Priorité: 2
                 Mélanger les ingrédients.
-#1     Cuire le steak                                      Priorité: 4
+#1     Cuire le steak                                     Priorité: 4
                 Cuisson du steak à point.
-#4     Assembler le burger                                 Priorité: 5
+#4     Assembler le burger                                Priorité: 5
                 Assembler tous les éléments.
------------------------------  SERVIE  -----------------------------
-#3     Toaster le pain                                     Priorité: 1
+-----------------------------  SERVIE -----------------------------
+#3     Toaster le pain                                    Priorité: 1
                 Toaster le pain pour le burger.
-#0     Préparer la salade                                  Priorité: 3
+#0     Préparer la salade                                 Priorité: 3
                 Laver et couper les légumes.
 ```

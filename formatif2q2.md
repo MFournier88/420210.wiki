@@ -1,7 +1,7 @@
 
 ## ✏️ Énoncé – Organisation d'une entreprise
 
-Vous devez modéliser l'organigramme d'une entreprise à l’aide d’un système orienté objet.
+Vous devez modéliser l'organigramme d'une entreprise à l’aide d’un système orienté objet. Faites la représentation graphique de votre solution et implémentez là.
 
 
 ---
