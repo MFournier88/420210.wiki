@@ -21,10 +21,10 @@ Compte :
 ### Méthodes
 
 - **Compte** : Le constructeur.
-- deposer : Prend un montant et une date en paramètre. Vérifie que le montant est plus grand que 0, sinon affiche : "Montant invalide". Si le montant est valide, l'ajoute à l'encaisse. Ajoute cette transaction dans le registre des transactions(l'attribut transactions). Vous devez aussi vérifier s'il faut ajouter des frais.
-- **retirer** : Prend un montant et une date en paramètre. Vérifie que le montant est plus grand que 0, sinon affiche : "Montant invalide". Si le montant est valide, vérifie qu'il est plus petit que l'encaisse. S'il ne l'est pas, affiche "Fonds insuffisant", sinon le retire de l'encaisse. Ajoute cette transaction dans le registre des transactions(l'attribut transactions). Vous devez aussi vérifier s'il faut ajouter des frais.
-- **afficheHistoriqueDesTravaux** : affiche toutes les transactions du registre des transactions en utilisant leur toString.
-- **modifGestion** : Effectue une transaction sans engendrer de frais.
+- **deposer** : Prend un montant et une date en paramètre. Vérifie que le montant est plus grand que 0, sinon affiche : "Montant invalide". Si le montant est valide, l'ajoute à l'encaisse. Ajoute cette transaction dans le registre des transactions(l'attribut transactions). Vous devez aussi vérifier s'il faut ajouter des frais.
+- **retirer** : Prend un montant et une date en paramètre. Vérifie que le montant est plus grand que 0, sinon affiche : "Montant invalide". Si le montant est valide, vérifie qu'il est plus petit ou égal à l'encaisse. S'il ne l'est pas, affiche "Fonds insuffisant", sinon le retire de l'encaisse. Ajoute cette transaction dans le registre des transactions(l'attribut transactions). Vous devez aussi vérifier s'il faut ajouter des frais.
+- **afficheHistoriqueDesTransactions** : affiche toutes les transactions du registre des transactions en utilisant leur toString.
+- **modifGestion** : Effectue une transaction sans engendrer de frais  et l'enregistre dans l'historique des transactions.
 - **termineeAnnee** : Ramène le compteur de transaction à 0. Efface réinitialise le registre des transactions.
 
 CompteEpargne :
@@ -153,7 +153,7 @@ Vous devez développer un système complet permettant de gérer des individus et
 
 Les individus et les entreprises doivent au minimum comporter un nom et une adresse électronique. Ces informations doivent être accessibles dès la création et pouvoir être affichées à tout moment.
 
-Les individus possèdent, en plus des données communes, un âge et un numéro de téléphone. De leur côté, les entreprises ont un secteur d’activité ainsi qu’une adresse postale. L’affichage d’un contact doit toujours restituer l’ensemble des informations pertinentes à son type.
+Les individus possèdent, en plus des données communes, un âge et un numéro de téléphone. De leur côté, les entreprises ont un secteur d’activité ainsi qu’une adresse postale. L’affichage d’un contact doit toujours présenter l’ensemble des informations pertinentes à son type.
 
 Le système doit permettre de centraliser la gestion de tous les contacts via un outil dédié. Cet outil doit :
 
@@ -163,11 +163,13 @@ Le système doit permettre de centraliser la gestion de tous les contacts via un
 
 - Permettre l'affichage de tous les contacts enregistrés dans leur intégralité.
 
-- Permettre la recherche d’un contact à partir de son nom exact, et en restituer les informations si trouvé.
+- Permettre la recherche d’un contact à partir de son nom exact, et en retourner les informations si trouvé.
 
 - Offrir la possibilité de retirer un contact en se basant sur son nom, et indiquer clairement si l’opération a abouti.
 
-La structure de votre programme doit être modulaire, claire et cohérente avec une approche orientée objet. Assurez-vous d’exploiter les mécanismes de généralisation, de spécialisation, de redéfinition comportementale, et de polymorphisme lorsqu’ils sont pertinents.
+La structure de votre programme doit avoir une approche orientée objet. Assurez-vous de respecter les principes vus en classe dans la section découpage d'un problème.
+
+N'oubliez pas de faire la représentation graphique.
 
 Dans votre code principal, réalisez les opérations suivantes :
 
