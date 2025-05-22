@@ -3,13 +3,13 @@
 
 ### 🎯 **Objectif**
 
-Vous devez modéliser et implémenter un système de gestion de commandes pour une cuisine professionnelle. Ce système doit permettre de suivre les plats à préparer, les dépendances entre commandes (ex: on ne peut assembler un burger que si le steak est cuit), les priorités, ainsi que les limites de temps pour certains plats sensibles (ex: soupe chaude, frites croustillantes).
+Vous devez modéliser et implémenter un système de gestion de commandes pour une cuisine professionnelle. 
 
 --- 
 
 ## Représentation graphique
 
-![alt text](image-8.png)
+![alt text](image-4.png)
 
 ### Utilisation typique
 
@@ -90,7 +90,7 @@ CommandeAvecLimite :
 
 ### Méthodes :
 
-- **mettreAJourEtatPriorite** : Vérifie si la date limite est passée(LocalDateTime.isAfter). Si elle est dépassée, ajuste l'état en conséquence. Sinon, calcul la différence en minutes entre la limite et la date actuelle(voir Duration.between et la méthode non-static de la classe Duration toMinutes). Si l'entier ajusté vers le haut de cette différence est plus petite que la priorité. Ajuste la priorité à cette valeur.
+- **mettreAJourEtatPriorite** : Vérifie si la date limite est passée(LocalDateTime.isAfter). Si elle est dépassée, ajuste l'état en conséquence. Sinon, calcul la différence en minutes entre la limite et la date actuelle(voir Duration.between qui donne la différence entre 2 dates en secondes). Si cette différence ajusté vers le haut est plus petite que la priorité. Ajuste la priorité à cette valeur.
 
 - **marquerServie** : Si la date limite est dépassée, ajuste l'état à servie et affiche le message approprié comme dans la sortie attendue : "Impossible, car la commande #5 est expirée". Sinon, fait comme une commande normale. 
 - **toString** : Se fier à la sortie attendue.
@@ -107,6 +107,8 @@ Cuisine :
 ### Méthodes :
 
 - **ajouterCommande** : méthode surchargé permettant l'ajout d'une commande à la liste. Lorsqu'une commande est ajouté, doitTrier doit enregistrer que la liste soit trier au moment opportun.
+
+- **rechercherCommandePArId** : reçoit l'id de la commande en paramètre. Cherche la commande avec cette id. Si elle existe, la retourne, sinon retourne null.
 
 - **mettreAJourEtatPriorite** : pour toutes les commandes, mets à jour l'état.
 
