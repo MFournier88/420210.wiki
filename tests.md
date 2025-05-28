@@ -46,7 +46,7 @@ Installer l'environnement                                   Temps restant estim�
 
 
 
-Erreur : le nombre d'heure travaillé ne peut être négatif ou égal à 0
+Erreur : le nombre d'heures travaillées ne peut être négatif ou égal à 0
 
 
 
@@ -127,12 +127,17 @@ System.out.println("\n\n\n###############################          Test Tableau 
 Tableau tableau = new Tableau();
 
 tableau.addTache("Soumettre la version bêta", "Envoyer la version à l'equipe QA.", 9, LocalDateTime.now().plusDays(2).plusSeconds(10));
+tableau.addTache("Evaluer les risques", "Faire une analyse des risques projet.", 4, LocalDateTime.now().plusDays(2));
+tableau.addTache("Tâche oubliee", "Ancienne tâche non faite.", 4, LocalDateTime.now().minusYears(1).plusDays(1));
 tableau.addTache("Faire la demo", "Presenter la demo au client.", 2, LocalDateTime.now().plusDays(5));
 
 System.out.println(tableau);
 
 System.out.println(tableau.getTacheParNom("Soumettre la version bêta").getNiveauUrgence());
+System.out.println(tableau.getTacheParNom("Evaluer les risques").getNiveauUrgence());
+System.out.println(tableau.getTacheParNom("Tâche oubliee").getNiveauUrgence());
 System.out.println(tableau.getTacheParNom("Faire la demo").getNiveauUrgence());
+tableau.travaillerSurUneTache("Evaluer les risques",4);
 
 System.out.println("Mise à jour!\n");
 
@@ -140,6 +145,8 @@ tableau.majNiveauUrgence();
 
 System.out.println(tableau);
 System.out.println(tableau.getTacheParNom("Soumettre la version bêta").getNiveauUrgence());
+System.out.println(tableau.getTacheParNom("Evaluer les risques").getNiveauUrgence());
+System.out.println(tableau.getTacheParNom("Tâche oubliee").getNiveauUrgence());
 System.out.println(tableau.getTacheParNom("Faire la demo").getNiveauUrgence());
 
 System.out.println("--- getTacheParNom ---");
@@ -161,7 +168,11 @@ System.out.println(tableau);
 ###############################          Test Tableau         ###############################
 
 
-------------------- EN_ATTENTE --------------------
+-------------------- EN_ATTENTE --------------------
+Evaluer les risques                                         Temps restant estimé : 4h
+                Faire une analyse des risques projet.
+                Jours restants : 1
+
 Faire la demo                                               Temps restant estimé : 2h
                 Presenter la demo au client.
                 Jours restants : 4
@@ -170,12 +181,23 @@ Soumettre la version bêta                                   Temps restant estim
                 Envoyer la version à l'equipe QA.
                 Jours restants : 2
 
+Tâche oubliee                                               Temps restant estimé : 4h
+                Ancienne tâche non faite.
+                Jours restants : -364
 
+
+0
+0
 0
 0
 Mise à jour!
 
-------------------- EN_ATTENTE --------------------
+-------------------- EXPIRE --------------------
+Tâche oubliee                                               Temps restant estimé : 4h
+                Ancienne tâche non faite.
+                Jours restants : -364
+
+-------------------- EN_ATTENTE --------------------
 Soumettre la version bêta                                   Temps restant estimé : 9h
                 Envoyer la version à l'equipe QA.
                 Jours restants : 2
@@ -184,8 +206,15 @@ Faire la demo                                               Temps restant estim�
                 Presenter la demo au client.
                 Jours restants : 4
 
+-------------------- FAIT --------------------
+Evaluer les risques                                         Temps restant estimé : 0h
+                Faire une analyse des risques projet.
+                Jours restants : 1
+
 
 4
+0
+0
 0
 --- getTacheParNom ---
 Faire la demo                                               Temps restant estimé : 2h
@@ -195,10 +224,20 @@ Faire la demo                                               Temps restant estim�
 
 Retrait impossible, car aucune tâche portant ce nom n'a été trouvée
 
-------------------- EN_ATTENTE --------------------
+-------------------- EXPIRE --------------------
+Tâche oubliee                                               Temps restant estimé : 4h
+                Ancienne tâche non faite.
+                Jours restants : -364
+
+-------------------- EN_ATTENTE --------------------
 Soumettre la version bêta                                   Temps restant estimé : 9h
                 Envoyer la version à l'equipe QA.
                 Jours restants : 2
+
+-------------------- FAIT --------------------
+Evaluer les risques                                         Temps restant estimé : 0h
+                Faire une analyse des risques projet.
+                Jours restants : 1
 
 ```
 
@@ -258,7 +297,7 @@ Impossible d'ajouter cette tâche, car une autre tâche porte le même nom
    #################################   Avant la maj  #############################
 
 
-------------------- EN_ATTENTE --------------------
+-------------------- EN_ATTENTE --------------------
 Analyser les besoins                                        Temps restant estimé : 7h
                 Recueillir les besoins des utilisateurs.
 
@@ -297,7 +336,7 @@ Tâche oubliee                                               Temps restant estim
    #################################   Après la maj  #############################
 
 
-------------------- EXPIRE --------------------
+-------------------- EXPIRE --------------------
 Corriger le bug critique                                    Temps restant estimé : 4h
                 Resoudre le problème en production.
                 Jours restants : -45
@@ -306,7 +345,7 @@ Tâche oubliee                                               Temps restant estim
                 Ancienne tâche non faite.
                 Jours restants : -364
 
-------------------- EN_ATTENTE --------------------
+-------------------- EN_ATTENTE --------------------
 Faire la demo                                               Temps restant estimé : 2h
                 Presenter la demo au client.
                 Jours restants : 0
@@ -324,12 +363,11 @@ Soumettre la version bêta                                   Temps restant estim
                 Envoyer la version à l'equipe QA.
                 Jours restants : 16
 
-------------------- FAIT --------------------
+-------------------- FAIT --------------------
+Analyser les besoins                                        Temps restant estimé : 0h
+                Recueillir les besoins des utilisateurs.
+
 Evaluer les risques                                         Temps restant estimé : 0h
                 Faire une analyse des risques projet.
-                Jours restants : 1
-
-Analyser les besoins                                        Temps restant estimé : 0h
-                Recueillir les besoins des utilisateurs.    
-    
+                Jours restants : 1    
 ```
