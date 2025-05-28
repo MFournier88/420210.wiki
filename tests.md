@@ -104,7 +104,7 @@ Soumettre la version bêta                                   Temps restant estim
 
 Faire la demo                                               Temps restant estimé : 2h
                 Presenter la demo au client.
-                Jours restants : 1
+                Jours restants : 0
 
 Evaluer les risques                                         Temps restant estimé : 4h
                 Faire une analyse des risques projet.
