@@ -1,6 +1,6 @@
 # Q1 50%
 
-![alt text](image-9.png)
+![alt text](annexe/rgCompte.png)
 
 Fiez-vous à la représentation graphique, au indications, au code fourni et à la sortie attendue pour résoudre ce problème.
 
